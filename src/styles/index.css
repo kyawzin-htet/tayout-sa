@@ -1,0 +1,10 @@
+/* VOICE everyday study: calm, few hues, fine detail and air
+   IDEA a calligraphy practice sheet: squares with dashed cross guides, sumi ink, a vermilion seal for correct answers
+   PICTURE the practice square itself, the character drawn huge in a kai (regular-script) face; the character chart beside it shaded by mastery
+   COLOUR pure white paper, sumi ink, indigo for mastery, vermilion seal accent; night is ink-black paper
+   TYPE a kai face for characters (brush shapes learners copy) + the system sans for text
+   LAYOUT laptop: title and stats across the top, practice square left, chart right; phone: title, square, controls, chart */
+@import './tokens.css';
+@import './base.css';
+@import './controls.css';
+@import './layout.css';

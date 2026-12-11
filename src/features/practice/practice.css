@@ -1,0 +1,46 @@
+.sheet{position:relative;margin-top:16px;aspect-ratio:1/.82;max-height:460px;width:100%;border:1.5px solid var(--ink);border-radius:4px;background:var(--bg);overflow:hidden;display:grid;place-items:center;user-select:none}
+.sheet::before{content:"";position:absolute;inset:0;background:
+ repeating-linear-gradient(90deg,var(--line) 0 6px,transparent 6px 12px) center/100% 1.5px no-repeat,
+ repeating-linear-gradient(0deg,var(--line) 0 6px,transparent 6px 12px) center/1.5px 100% no-repeat;pointer-events:none}
+.big{position:relative;margin-top:-28px;font-size:clamp(120px,19vw,220px);line-height:1;text-align:center}
+.big.latin{margin-top:-20px;font-family:var(--sans);font-weight:500;font-size:clamp(80px,12vw,140px);letter-spacing:-.03em}
+.big.yo{font-size:clamp(90px,14vw,170px)}
+.read{position:absolute;bottom:12px;left:0;right:0;text-align:center;line-height:1.25;min-height:1.4em;pointer-events:none}
+.read b{display:block;font-size:26px;font-weight:700;color:var(--ind)}
+.read span{display:block;font-size:15px;color:var(--mut);font-weight:500}
+.tag{position:absolute;top:12px;left:14px;font-size:13px;color:var(--mut)}
+.say{position:absolute;top:8px;right:8px}
+.stamp{position:absolute;right:7%;bottom:12%;width:92px;height:92px;opacity:0;transform:rotate(-12deg) scale(1.4);pointer-events:none}
+@keyframes stamp{from{opacity:0;transform:rotate(-12deg) scale(1.4)}to{opacity:.92;transform:rotate(-12deg) scale(1)}}
+.stamp.on{animation:stamp .22s cubic-bezier(.3,1.6,.6,1) forwards}
+.stamp circle{fill:none;stroke:var(--red);stroke-width:5}
+.stamp text{fill:var(--red);font:600 46px var(--kai)}
+.guide{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(150px,24vw,270px);color:color-mix(in srgb,var(--ink) 12%,transparent);pointer-events:none}
+.guide.yo{font-size:clamp(100px,16vw,190px)}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
+.opts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px;width:100%}
+.opt{min-height:84px;font-size:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;position:relative}
+.opt small{position:absolute;top:6px;left:9px;font:12px var(--sans);color:var(--mut)}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--bg))}
+.opt.wrong{border-color:var(--red);background:color-mix(in srgb,var(--red) 10%,var(--bg))}
+.msg{min-height:1.6em;margin-top:10px;font-weight:500}
+.say{z-index:2}
+.msg.y{color:var(--ok)}.msg.n{color:var(--red)}
+.hint{font-size:13px;color:var(--mut);margin-top:6px}
+.empty{padding:24px;text-align:center;color:var(--mut)}
+@media(prefers-reduced-motion:reduce){.stamp.on{animation:none;opacity:.92;transform:rotate(-12deg)}}
+@media(max-width:600px){.opts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#practice{scroll-margin-top:12px}
+/* Phones: keep the square short enough that the answer buttons stay on screen, and make buttons easy to hit. */
+@media(max-width:600px){
+ .sheet{margin-top:12px;max-height:min(380px,44svh)}
+ .ctl{gap:8px;margin-top:12px}
+ .ctl .btn{flex:1 1 calc(50% - 4px);min-height:52px;padding:0 12px;font-size:16px}
+ .ctl input[type=text]{flex:1 1 auto;width:0;max-width:none;min-height:52px}
+ .ctl input[type=text]+.btn{flex:0 0 auto;padding:0 22px}
+ .opts{gap:8px;margin-top:12px}
+ .opt{min-height:72px;font-size:40px}
+ .read{bottom:8px}.read b{font-size:22px}.read span{font-size:14px}
+ .stamp{width:72px;height:72px}
+}

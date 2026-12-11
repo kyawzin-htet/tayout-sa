@@ -1,0 +1,15 @@
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip}
+/* Characters in a regular-script (kai) face: the brush shapes learners copy. */
+.hz{font-family:var(--kai)}
+.hz:lang(zh-Hant){font-family:var(--kai-tc)}
+button:focus-visible,input:focus-visible{outline:2.5px solid var(--ind);outline-offset:2px}
+/* Burmese script needs taller lines */
+:lang(my) h1{line-height:1.3;letter-spacing:0}
+:lang(my) body{line-height:1.75}
+:lang(my) .seg button,:lang(my) .btn{line-height:1.5}
+/* Touch: no double-tap zoom delay or grey flash, and a visible press state. */
+button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+@media(hover:none){button:active{transform:scale(.97)}button{transition:transform .08s}}
+@media(prefers-reduced-motion:reduce){button:active{transform:none}}

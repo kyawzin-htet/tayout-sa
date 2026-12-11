@@ -1,0 +1,9 @@
+.seg{display:flex;flex-wrap:wrap;gap:4px;padding:4px;background:var(--paper);border:1px solid var(--line);border-radius:12px;width:max-content;max-width:100%}
+.seg button{border:0;background:none;color:var(--mut);font:500 15px/1 var(--sans);padding:0 16px;min-height:40px;border-radius:9px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 2px rgb(0 0 0/.12)}
+@media(max-width:600px){.seg button{padding:0 12px}}
+/* On phones a control fills its row and splits it evenly; the small language switch keeps its size. */
+@media(max-width:600px){
+ .seg:not(.lang){width:100%;flex-wrap:nowrap}
+ .seg:not(.lang) button{flex:1 1 0;justify-content:center;min-height:44px;padding:0 6px}
+}

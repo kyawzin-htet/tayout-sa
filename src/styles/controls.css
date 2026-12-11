@@ -1,0 +1,11 @@
+/* Buttons and text inputs shared across features. */
+.btn{font:500 16px/1 var(--sans);min-height:46px;padding:0 20px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.btn:hover{border-color:var(--mut)}
+.btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.bad{border-color:color-mix(in srgb,var(--red) 50%,var(--line));color:var(--red)}
+.btn.ico{min-width:44px;padding:0 12px;font-size:18px}
+.btn kbd{font:12px var(--sans);color:var(--mut);margin-left:6px}
+.btn.pri kbd{color:color-mix(in srgb,var(--bg) 70%,transparent)}
+input[type=text]{font:500 20px var(--sans);min-height:48px;padding:0 14px;border-radius:10px;border:1.5px solid var(--mut);background:var(--bg);color:var(--ink);flex:1 1 180px;max-width:280px}
+/* Keyboard hints mean nothing on a touch screen. */
+@media(hover:none) and (pointer:coarse){.btn kbd{display:none}}

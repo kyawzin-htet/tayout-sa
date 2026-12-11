@@ -1,0 +1,46 @@
+// Extra hints shown after a reading is revealed, keyed by simplified form.
+const NOTES = {
+  一: 'Tone changes in speech: yí before a 4th tone (一个 yí ge), yì before other tones.',
+  不: 'Becomes bú before a 4th tone: 不是 bú shì.',
+  二: 'Used for counting and in numbers; before a measure word use 两: 两个 (two of them).',
+  两: 'Use before a measure word: 两个 liǎng ge (two of them). For counting, use 二.',
+  十: 'Sounds the same as 时 shí (time).',
+  时: 'Sounds the same as 十 shí (ten).',
+  人: 'Look-alike of 入 (enter) and 八 (eight).',
+  八: 'Look-alike of 人 (person) and 入 (enter).',
+  土: 'Look-alike of 士: in 土 the bottom stroke is the longer one.',
+  天: '天 is 大 with an extra line on top.',
+  大: 'Add a line on top for 天 (sky); add a dot inside for 太 (too).',
+  日: 'Narrower and taller than 曰 (to say).',
+  他: '她 (same sound, tā) means “she”; 他 is “he” or a person in general.',
+  子: 'As a suffix it is toneless: 儿子 érzi (son), 桌子 zhuōzi (table).',
+  女: 'Typed as nv3 or nu3 on most keyboards.',
+  中: '中国 Zhōngguó (China) is literally “middle country”.',
+  明: '日 (sun) + 月 (moon) = bright.',
+  好: '女 (woman) + 子 (child).',
+  木: 'Two together make 林 (grove), three make 森 (forest).',
+}
+
+const NOTES_MY = {
+  一: 'ပြောရာတွင် အသံပြောင်းသည်- 4 သံ ရှေ့တွင် yí (一个 yí ge)၊ အခြားအသံများ ရှေ့တွင် yì ဖြစ်သည်။',
+  不: '4 သံ ရှေ့တွင် bú ဖြစ်သည်- 不是 bú shì။',
+  二: 'ရေတွက်ရာနှင့် ဂဏန်းများတွင် သုံးသည်၊ မျိုးပြစကားလုံး ရှေ့တွင် 两 ကို သုံးပါ- 两个 (နှစ်ခု)။',
+  两: 'မျိုးပြစကားလုံး ရှေ့တွင် သုံးသည်- 两个 liǎng ge (နှစ်ခု)။ ရေတွက်ရာတွင် 二 ကို သုံးပါ။',
+  十: '时 shí (အချိန်) နှင့် အသံတူသည်။',
+  时: '十 shí (ဆယ်) နှင့် အသံတူသည်။',
+  人: '入 (ဝင်) နှင့် 八 (ရှစ်) တို့နှင့် ဆင်တူသည်။',
+  八: '人 (လူ) နှင့် 入 (ဝင်) တို့နှင့် ဆင်တူသည်။',
+  土: '士 နှင့် ဆင်တူသည်- 土 တွင် အောက်ဆုံးအချက်က ပိုရှည်သည်။',
+  天: '天 သည် 大 ၏ အပေါ်တွင် မျဉ်းတစ်ကြောင်း ထပ်ထည့်ထားခြင်း ဖြစ်သည်။',
+  大: 'အပေါ်တွင် မျဉ်းထည့်လျှင် 天 (ကောင်းကင်)၊ အတွင်းတွင် အစက်ထည့်လျှင် 太 (အလွန်) ဖြစ်သည်။',
+  日: '曰 (ပြောသည်) ထက် ပိုကျဉ်းပြီး ပိုရှည်သည်။',
+  他: '她 (အသံတူ tā) သည် “သူမ” ဖြစ်ပြီး 他 သည် “သူ” သို့မဟုတ် လူတစ်ဦးကို ဆိုလိုသည်။',
+  子: 'နောက်ဆက်အဖြစ် အသံမပါ- 儿子 érzi (သား)၊ 桌子 zhuōzi (စားပွဲ)။',
+  女: 'ကီးဘုတ်အများစုတွင် nv3 သို့မဟုတ် nu3 ဟု ရိုက်သည်။',
+  中: '中国 Zhōngguó (တရုတ်) ၏ စာသားအဓိပ္ပာယ်မှာ “အလယ်နိုင်ငံ” ဖြစ်သည်။',
+  明: '日 (နေ) + 月 (လ) = လင်း။',
+  好: '女 (အမျိုးသမီး) + 子 (ကလေး)။',
+  木: 'နှစ်ခုပေါင်းလျှင် 林 (တော)၊ သုံးခုပေါင်းလျှင် 森 (သစ်တောကြီး) ဖြစ်သည်။',
+}
+
+export const noteFor = (item, lang = 'en') => (lang === 'my' ? NOTES_MY : NOTES)[item.s]
