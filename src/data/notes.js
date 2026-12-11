@@ -19,6 +19,16 @@ const NOTES = {
   明: '日 (sun) + 月 (moon) = bright.',
   好: '女 (woman) + 子 (child).',
   木: 'Two together make 林 (grove), three make 森 (forest).',
+  觉: 'Read jué in 觉得 (to feel, think); jiào only in 睡觉 (sleep).',
+  便: 'Read biàn in 方便 (convenient); pián only in 便宜 (cheap).',
+  长: 'Read zhǎng in 长大 (grow up) and 校长 (headmaster).',
+  乐: 'Read yuè in 音乐 (music); lè means happy.',
+  还: 'Read huán when it means “give back”: 还书 huán shū.',
+  得: 'Read dé in 得到 (get) and děi when it means “must”.',
+  都: 'Read dū in 首都 (capital city).',
+  了: 'Read liǎo in 了解 (understand).',
+  会: 'Use 会 for learned skills (我会说汉语) and 能 for being able right now.',
+  在: 'Also marks an action in progress: 我在吃饭 (I am eating).',
 }
 
 const NOTES_MY = {
@@ -41,6 +51,16 @@ const NOTES_MY = {
   明: '日 (နေ) + 月 (လ) = လင်း။',
   好: '女 (အမျိုးသမီး) + 子 (ကလေး)။',
   木: 'နှစ်ခုပေါင်းလျှင် 林 (တော)၊ သုံးခုပေါင်းလျှင် 森 (သစ်တောကြီး) ဖြစ်သည်။',
+  觉: '觉得 (ခံစားသည်၊ ထင်သည်) တွင် jué ဟု ဖတ်သည်၊ 睡觉 (အိပ်) တွင်သာ jiào ဖြစ်သည်။',
+  便: '方便 (အဆင်ပြေ) တွင် biàn ဟု ဖတ်သည်၊ 便宜 (ဈေးပေါ) တွင်သာ pián ဖြစ်သည်။',
+  长: '长大 (ကြီးပြင်း) နှင့် 校长 (ကျောင်းအုပ်) တွင် zhǎng ဟု ဖတ်သည်။',
+  乐: '音乐 (ဂီတ) တွင် yuè ဟု ဖတ်သည်၊ lè သည် ပျော်ရွှင်ခြင်း ဖြစ်သည်။',
+  还: '“ပြန်ပေး” အဓိပ္ပာယ်ဖြင့် huán ဟု ဖတ်သည်- 还书 huán shū။',
+  得: '得到 (ရရှိ) တွင် dé၊ “ရမည်” အဓိပ္ပာယ်ဖြင့် děi ဟု ဖတ်သည်။',
+  都: '首都 (မြို့တော်) တွင် dū ဟု ဖတ်သည်။',
+  了: '了解 (နားလည်) တွင် liǎo ဟု ဖတ်သည်။',
+  会: 'သင်ယူထားသော ကျွမ်းကျင်မှုအတွက် 会 (我会说汉语)၊ ယခု လုပ်နိုင်ခြင်းအတွက် 能 ကို သုံးသည်။',
+  在: 'လုပ်နေဆဲ ကိုလည်း ပြသည်- 我在吃饭 (ကျွန်ုပ် ထမင်းစားနေသည်)။',
 }
 
 export const noteFor = (item, lang = 'en') => (lang === 'my' ? NOTES_MY : NOTES)[item.s]

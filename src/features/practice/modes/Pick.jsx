@@ -3,6 +3,7 @@ import { scriptByKey } from '@/data'
 import { useT } from '@/shared/i18n'
 import { useKey } from '@/shared/hooks/useKey.js'
 import { speakItem } from '@/shared/lib/speech.js'
+import Example from '../components/Example.jsx'
 import Reading from '../components/Reading.jsx'
 import Sheet from '../components/Sheet.jsx'
 
@@ -17,9 +18,12 @@ export default function Pick({ card, level, stamped, onScore, onAdvance }) {
     setPicked(i)
     onScore(ok)
     speakItem(item)
-    onAdvance(ok ? 800 : 1900)
+    if (ok) onAdvance(1400)
   }
-  useKey((e) => /^[1-4]$/.test(e.key) && choose(+e.key - 1))
+  useKey((e) => {
+    if (/^[1-4]$/.test(e.key)) choose(+e.key - 1)
+    else if (e.key === 'Enter' && picked !== null) onAdvance(0)
+  })
   const chosen = picked !== null ? choices[picked] : null
 
   return (
@@ -46,6 +50,15 @@ export default function Pick({ card, level, stamped, onScore, onAdvance }) {
             ? t('pickRight', item.j, item.r)
             : t('pickWrong', chosen.j, chosen.r, item.j, item.r))}
       </div>
+      {chosen && chosen !== item && (
+        <div className="ctl">
+          <button className="btn pri" onClick={() => onAdvance(0)}>
+            {t('next')}
+            <kbd>Enter</kbd>
+          </button>
+        </div>
+      )}
+      {chosen && <Example item={item} />}
     </>
   )
 }

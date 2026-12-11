@@ -14,3 +14,15 @@
 .snd .hz{font-family:var(--kai);font-size:14px;color:var(--ink)}
 @media(max-width:820px){.scols{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.sg{grid-template-columns:minmax(0,1fr);gap:4px}.snd{flex:1 0 58px}}
+.sounds{scroll-margin-top:12px}
+.tones{max-width:760px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:6px}
+.tone{border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);cursor:pointer;padding:10px 6px;display:flex;flex-direction:column;align-items:center;gap:2px;line-height:1.2}
+.tone:hover{border-color:var(--ind)}
+.tone svg{width:44px;height:44px}
+.tone .tg{stroke:var(--line);stroke-width:1;fill:none;stroke-dasharray:3 3}
+.tone .tl{stroke:var(--red);stroke-width:4;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.tone b{font-size:22px;font-weight:600}
+.tone .hz{font-size:18px}
+.tone small{font-size:12px;color:var(--mut);text-align:center}
+.sounds>.hint{margin:0 0 20px}
+@media(max-width:600px){.tones{gap:5px}.tone{padding:8px 2px}.tone svg{width:36px;height:36px}.tone b{font-size:18px}.tone small{font-size:11px}}

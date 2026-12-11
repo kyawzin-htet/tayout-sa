@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
-import { accepts, noteFor } from '@/data'
+import { accepts } from '@/data'
 import { useT } from '@/shared/i18n'
 import { speakItem } from '@/shared/lib/speech.js'
 import BigChar from '../components/BigChar.jsx'
+import Example from '../components/Example.jsx'
 import Reading from '../components/Reading.jsx'
 import Sheet from '../components/Sheet.jsx'
 
@@ -28,7 +29,7 @@ export default function Type({ card, level, stamped, onScore, onAdvance, onNext 
     setResult(ok)
     onScore(ok)
     speakItem(item)
-    if (ok) onAdvance(800)
+    if (ok) onAdvance(1400)
   }
 
   return (
@@ -57,9 +58,10 @@ export default function Type({ card, level, stamped, onScore, onAdvance, onNext 
       </form>
       <div className={`msg${result === true ? ' y' : result === false ? ' n' : ''}`} aria-live="polite">
         {result === null && needTone && t('addTone')}
-        {result === true && `${t('correct')} ${noteFor(item, t.lang) || ''}`}
+        {result === true && t('correct')}
         {result === false && t('notQuite', item.j, item.r)}
       </div>
+      {result !== null && <Example item={item} />}
     </>
   )
 }

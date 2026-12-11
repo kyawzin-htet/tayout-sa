@@ -30,3 +30,17 @@ header p{margin:6px 0 0;color:var(--mut);max-width:52ch}
  .foot{flex-direction:column;gap:6px}
  .link{min-height:44px}
 }
+/* Beginner guide under the header. */
+.guide-box{margin-top:20px;padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
+.guide-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.guide-box h2{font-size:17px;margin:0}
+.guide-box ol{margin:10px 0 0;padding-left:1.3em;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 24px}
+.guide-box li{font-size:14px;color:var(--mut);line-height:1.5}
+.guide-box li::marker{color:var(--red);font-weight:700}
+.guide-box li b{display:block;color:var(--ink)}
+.guide-box a{color:var(--ind)}
+.guide-open{margin-top:10px}
+@media(max-width:1000px){.guide-box ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.guide-box{padding:14px}.guide-box ol{grid-template-columns:minmax(0,1fr)}}
+/* Phones: just the four step names, so the practice card stays near the top. */
+@media(max-width:600px){.guide-box{margin-top:14px;padding:12px 14px}.guide-box li span{display:none}.guide-box ol{gap:4px;margin-top:6px}.guide-box li b{display:inline}}

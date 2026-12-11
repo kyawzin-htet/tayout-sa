@@ -9,6 +9,8 @@ export function reducer(st, a) {
       return { ...st, mode: a.mode }
     case 'group':
       return { ...st, group: a.group }
+    case 'setRows':
+      return { ...st, on: { ...st.on, ...Object.fromEntries(a.rows.map((r) => [r, a.on])) } }
     case 'toggleRow':
       return { ...st, on: { ...st.on, [a.row]: !st.on[a.row] } }
     case 'allBasic':

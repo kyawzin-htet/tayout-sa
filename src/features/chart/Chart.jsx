@@ -1,20 +1,52 @@
-import { GROUPS, rowsFor, scriptByKey } from '@/data'
+import { LEVELS, groupByKey, rowsFor, scriptByKey } from '@/data'
 import { level, scriptOf } from '@/features/progress'
 import SegmentedControl from '@/shared/components/SegmentedControl.jsx'
 import { useT } from '@/shared/i18n'
 import './chart.css'
 
 // Character chart: a mastery map whose rows toggle what is practised.
-export default function Chart({ st, current, onGroup, onToggleRow, onSelect }) {
+// A level (basic, intermediate) holds topic groups; a group holds rows of characters.
+export default function Chart({ st, current, onGroup, onSetRows, onToggleRow, onSelect }) {
   const t = useT()
-  const group = GROUPS.find((g) => g.key === st.group)
-  const rows = rowsFor(scriptOf(st)).filter((r) => r.group === group.key)
+  const group = groupByKey(st.group)
+  const lvl = LEVELS.find((l) => l.key === group.level)
+  const allRows = rowsFor(scriptOf(st))
+  const rows = allRows.filter((r) => r.group === group.key)
+  const allOn = rows.every((r) => st.on[r.key])
+
+  // Known out of total for a topic, shown on its button.
+  const tally = (key) => {
+    const cells = allRows.filter((r) => r.group === key).flatMap((r) => r.cells)
+    return `${cells.filter((c) => level(st, c.j) >= 4).length}/${cells.length}`
+  }
 
   return (
     <section className="chart" aria-label={t('chart')}>
       <div className="chead">
         <h2>{t('chartTitle')}</h2>
-        <SegmentedControl label={t('chartGroup')} options={GROUPS.map((g) => ({ key: g.key, label: t(g.key) }))} value={group.key} onChange={onGroup} />
+        <SegmentedControl
+          className="levels"
+          label={t('level')}
+          options={LEVELS.map((l) => ({ key: l.key, label: t(l.key) }))}
+          value={lvl.key}
+          onChange={(key) => onGroup(LEVELS.find((l) => l.key === key).groups[0])}
+        />
+      </div>
+
+      <div className="topics" role="group" aria-label={t('chartGroup')}>
+        {lvl.groups.map((key) => (
+          <button key={key} aria-pressed={key === group.key} onClick={() => onGroup(key)}>
+            {t(key)}
+            <small>{tally(key)}</small>
+          </button>
+        ))}
+      </div>
+
+      <div className="gbar">
+        <span>{t('groupHint')}</span>
+        <button className="btn sm" onClick={() => onSetRows(rows.map((r) => r.key), !allOn)}>
+          {allOn ? t('practiseNone') : t('practiseAll')}
+        </button>
       </div>
 
       <div className="tbl" lang={scriptByKey(scriptOf(st)).lang}>
@@ -23,8 +55,7 @@ export default function Chart({ st, current, onGroup, onToggleRow, onSelect }) {
             <button className="rl" aria-pressed={!!st.on[r.key]} onClick={() => onToggleRow(r.key)}>
               {r.key}
             </button>
-            {r.cells.map((c, i) => {
-              if (!c) return <span className="e" key={i} />
+            {r.cells.map((c) => {
               const l = level(st, c.j)
               return (
                 <button

@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useT } from '@/shared/i18n'
 import { useKey } from '@/shared/hooks/useKey.js'
 import { GuideChar } from '../components/BigChar.jsx'
+import Example from '../components/Example.jsx'
 import Reading from '../components/Reading.jsx'
 import RateButtons from '../components/RateButtons.jsx'
 import Sheet from '../components/Sheet.jsx'
@@ -34,6 +35,7 @@ export default function Write({ card, level, stamped, onScore, onAdvance }) {
         <RateButtons onRate={rate} />
       </div>
       <div className="hint">{t('writeHint')}</div>
+      <Example item={item} />
     </>
   )
 }

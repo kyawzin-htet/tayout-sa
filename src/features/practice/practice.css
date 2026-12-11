@@ -44,3 +44,21 @@ canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor
  .read{bottom:8px}.read b{font-size:22px}.read span{font-size:14px}
  .stamp{width:72px;height:72px}
 }
+/* Listen mode: a big play button in the square. */
+.listen{position:relative;margin-top:-28px;display:flex;flex-direction:column;align-items:center;gap:10px;border:0;background:none;color:var(--ind);font:500 15px var(--sans);cursor:pointer;padding:16px;border-radius:16px}
+.listen svg{width:clamp(72px,12vw,110px);height:auto;padding:clamp(16px,2.5vw,24px);border-radius:50%;background:color-mix(in srgb,var(--ind) 12%,var(--bg));box-sizing:content-box}
+.listen:hover svg{background:color-mix(in srgb,var(--ind) 20%,var(--bg))}
+.listen kbd{font:12px var(--sans);color:var(--mut);margin-left:6px}
+/* Example word under the card. */
+.ex{margin-top:10px}
+.exw{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;width:100%;text-align:left;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:10px;padding:10px 14px;cursor:pointer;font:inherit}
+.exw:hover{border-color:var(--mut)}
+.exw .exk{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
+.exw .hz{font-size:24px;line-height:1.1}
+.exw b{color:var(--ind);font-weight:600}
+.exw .exm{color:var(--mut)}
+.exw svg{margin-left:auto;align-self:center;color:var(--mut);flex:none}
+.note{margin:8px 2px 0;font-size:14px;color:var(--mut)}
+@media(hover:none) and (pointer:coarse){.listen kbd{display:none}}
+/* Five mode tabs must fit a phone; Burmese labels are wider. */
+@media(max-width:600px){#practice>.seg button{white-space:nowrap;padding:0 2px}:lang(my) #practice>.seg button{font-size:13px;letter-spacing:-.01em}}

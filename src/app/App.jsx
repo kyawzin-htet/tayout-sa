@@ -6,6 +6,7 @@ import { Sounds } from '@/features/sounds'
 import { LangProvider, useT } from '@/shared/i18n'
 import { speakItem } from '@/shared/lib/speech.js'
 import Footer from './Footer.jsx'
+import Guide from './Guide.jsx'
 import Header from './Header.jsx'
 import { useScriptHash } from './hooks/useScriptHash.js'
 
@@ -51,6 +52,7 @@ function Main() {
   return (
     <div className="wrap">
       <Header st={st} script={script} onScript={setScript} />
+      <Guide />
 
       <div className="grid">
         <PracticePanel st={st} deck={deck} onMode={setMode} />
@@ -58,6 +60,7 @@ function Main() {
           st={st}
           current={deck.card.item}
           onGroup={(group) => dispatch({ type: 'group', group })}
+          onSetRows={(rows, on) => dispatch({ type: 'setRows', rows, on })}
           onToggleRow={(row) => dispatch({ type: 'toggleRow', row })}
           onSelect={select}
         />

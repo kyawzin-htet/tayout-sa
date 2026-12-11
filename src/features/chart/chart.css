@@ -18,3 +18,13 @@
 .legend i{width:22px;height:14px;border-radius:3px;border:1px solid var(--line);display:inline-block}
 @media(max-width:600px){.c .hz{font-size:20px}.r{grid-template-columns:2.9em repeat(var(--n),minmax(0,1fr))}}
 @media(max-width:600px){.chead .seg{width:100%}.c{min-height:52px}.tbl{gap:5px}.r{gap:5px}}
+/* Topic chips: wrap onto as many lines as needed, each shows known/total. */
+.topics{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.topics button{border:1px solid var(--line);background:var(--bg);color:var(--mut);font:500 14px/1.2 var(--sans);padding:6px 12px;min-height:38px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.topics button small{font-size:11.5px;font-variant-numeric:tabular-nums;opacity:.8}
+.topics button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.topics button:hover{border-color:var(--mut)}
+.gbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;font-size:13px;color:var(--mut)}
+.btn.sm{min-height:36px;padding:0 14px;font-size:14px}
+:lang(my) .topics button{line-height:1.5}
+@media(max-width:600px){.chead .seg.levels{width:100%}.topics{gap:6px}.topics button{min-height:40px;font-size:14px}.gbar .btn.sm{min-height:44px;flex:1 1 auto}}

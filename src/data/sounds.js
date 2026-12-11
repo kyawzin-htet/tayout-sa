@@ -33,3 +33,19 @@ const SOUNDS_BY = { simp: build('simp'), trad: build('trad') }
 
 // { initials: [{ key, cells }], finals: [...] } for a script.
 export const soundsFor = (script) => SOUNDS_BY[script]
+
+// The four tones and the neutral tone, shown on "ma". contour: pitch from 1 (low) to 5 (high), start → end.
+const TONES_RAW = [
+  [1, '妈/媽 ma1', [5, 5]],
+  [2, '麻 ma2', [3, 5]],
+  [3, '马/馬 ma3', [2, 1, 4]],
+  [4, '骂/罵 ma4', [5, 1]],
+  [5, '吗/嗎 ma5', [3, 3]],
+]
+
+export const tonesFor = (script) =>
+  TONES_RAW.map(([tone, head, contour]) => {
+    const [chars, n] = head.split(' ')
+    const [s, t = s] = chars.split('/')
+    return { tone, j: script === 'trad' ? t : s, n, r: toMarks(n), contour, script }
+  })

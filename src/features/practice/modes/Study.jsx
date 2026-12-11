@@ -1,7 +1,7 @@
-import { noteFor } from '@/data'
 import { useT } from '@/shared/i18n'
 import { useKey } from '@/shared/hooks/useKey.js'
 import BigChar from '../components/BigChar.jsx'
+import Example from '../components/Example.jsx'
 import RateButtons from '../components/RateButtons.jsx'
 import Reading from '../components/Reading.jsx'
 import Sheet from '../components/Sheet.jsx'
@@ -33,7 +33,7 @@ export default function Study({ card, level, stamped, onReveal, onScore, onAdvan
           </button>
         )}
       </div>
-      <div className="msg">{reveal && noteFor(item, t.lang)}</div>
+      {reveal ? <Example item={item} /> : <div className="hint">{t('studyHint')}</div>}
     </>
   )
 }

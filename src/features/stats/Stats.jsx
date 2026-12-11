@@ -1,11 +1,13 @@
-import { itemsFor } from '@/data'
+import { groupByKey, itemsFor, levelOfItem } from '@/data'
 import { level, scriptOf } from '@/features/progress'
 import { useT } from '@/shared/i18n'
 import './stats.css'
 
 export default function Stats({ st }) {
   const t = useT()
-  const items = itemsFor(scriptOf(st))
+  // Known counts the level being studied, so a beginner is not measured against every character.
+  const lvl = groupByKey(st.group).level
+  const items = itemsFor(scriptOf(st)).filter((i) => levelOfItem(i) === lvl)
   const known = items.filter((i) => level(st, i.j) >= 4).length
   const acc = st.n ? `${Math.round((st.ok / st.n) * 100)}%` : '–'
   const figures = [
@@ -14,7 +16,7 @@ export default function Stats({ st }) {
         {known}
         <small> / {items.length}</small>
       </>,
-      t('known'),
+      t('knownIn', t(lvl)),
     ],
     [st.n, t('reviewsToday')],
     [acc, t('accuracyToday')],
