@@ -2,6 +2,7 @@ import { scriptByKey } from '@/data'
 import { Chart } from '@/features/chart'
 import { PracticePanel, useDeck } from '@/features/practice'
 import { scriptOf, useProgress } from '@/features/progress'
+import { Sounds } from '@/features/sounds'
 import { LangProvider, useT } from '@/shared/i18n'
 import { speakItem } from '@/shared/lib/speech.js'
 import Footer from './Footer.jsx'
@@ -61,6 +62,8 @@ function Main() {
           onSelect={select}
         />
       </div>
+
+      <Sounds st={st} />
 
       <Footer sample={st.sample} onAllBasic={() => dispatch({ type: 'allBasic' })} onReset={() => dispatch({ type: 'reset' })} />
     </div>
